@@ -1,11 +1,18 @@
-import express from 'express';
-import { createServer } from 'http';
-import expressListRoutes from 'express-list-routes';
+import express from "express";
+import { createServer } from "http";
+import expressListRoutes from "express-list-routes";
 
 // Import middleware
-import { responseInterceptor } from './common/middlename/response.interceptor.js';
-import { errorHandler, notFoundHandler } from './common/middlename/error-handler.middleware.js';
-import { requestLogger, devLogger, errorLogger } from './common/middlename/logger.middleware.js';
+import { responseInterceptor } from "./common/middlename/response.interceptor.js";
+import {
+  errorHandler,
+  notFoundHandler,
+} from "./common/middlename/error-handler.middleware.js";
+import {
+  requestLogger,
+  devLogger,
+  errorLogger,
+} from "./common/middlename/logger.middleware.js";
 
 // import router
 import { appRouter } from "./modules/routes.js";
@@ -29,7 +36,16 @@ app.use(responseInterceptor);
 
 // Application routing configuration
 // Add your routes here
-app.use('/api/v1', appRouter);
+app.use("/api/v1", appRouter);
+
+//Add health check route
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status: "UP",
+    error: null,
+    timestamp: new Date().toISOString(),
+  });
+});
 // Middleware to list available routes
 expressListRoutes(appRouter);
 
